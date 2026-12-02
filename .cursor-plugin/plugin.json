@@ -1,0 +1,42 @@
+{
+  "name": "crispy-linkedin",
+  "displayName": "Crispy for LinkedIn",
+  "version": "1.1.0",
+  "description": "LinkedIn agent skills and hosted MCP server for AI agents. Includes free standalone LinkedIn safety and outreach copy skills plus connected prospecting, inbox, content, Sales Navigator, and analytics workflows.",
+  "author": {
+    "name": "Crispy",
+    "email": "support@crispy.sh",
+    "url": "https://crispy.sh"
+  },
+  "publisher": "Crispy",
+  "homepage": "https://crispy.sh",
+  "repository": "https://github.com/shyftai/crispy-linkedin",
+  "license": "MIT",
+  "keywords": [
+    "linkedin",
+    "crispy",
+    "linkedin-automation",
+    "mcp",
+    "agent-skills",
+    "prospecting",
+    "outreach",
+    "cold-outreach",
+    "content",
+    "analytics",
+    "sales-navigator",
+    "b2b-sales",
+    "lead-generation",
+    "playbooks"
+  ],
+  "category": "Productivity",
+  "tags": [
+    "linkedin",
+    "crispy",
+    "mcp",
+    "outreach",
+    "sales"
+  ],
+  "logo": "assets/icon.png",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
