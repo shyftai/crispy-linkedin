@@ -1,8 +1,12 @@
 # Crispy LinkedIn Agent Skills
 
-Agent Skills and a plugin for [Crispy](https://crispy.sh). They let your AI agent work on your own LinkedIn account. Start with `crispy-linkedin` to connect your account and verify your session. Then route to the matching job skill for daily LinkedIn work.
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![skills.sh](https://www.skills.sh/b/shyftai/crispy-linkedin)](https://www.skills.sh/shyftai/crispy-linkedin)
+[![MCP server](https://img.shields.io/badge/MCP-crispy.sh%2Fapi%2Fmcp-orange)](https://crispy.sh/linkedin-mcp-server)
 
-The same folder installs in Claude Code, Codex, Gemini CLI, Copilot CLI, and any agent that reads Agent Skills. The Claude Code, Codex, and Gemini CLI installs include the skills and the hosted Crispy MCP server at https://crispy.sh/api/mcp. Copilot CLI installs the 7 skills and the plugin's `.mcp.json` file from the Claude Code plugin manifest. The Agent Skills install adds the skills only. The `crispy-linkedin` skill then connects your agent to the MCP server.
+Agent Skills and a plugin for [Crispy](https://crispy.sh). Includes **2 free standalone LinkedIn skills** (no account required) plus **7 connected LinkedIn job skills** and the hosted Crispy MCP server at `https://crispy.sh/api/mcp`.
+
+The same folder installs in Claude Code, Cursor, Codex, Gemini CLI, Antigravity, Copilot CLI, and any agent that reads Agent Skills. Full plugin installs include all 9 skills and the hosted Crispy MCP server. The Agent Skills install (`npx skills add`) adds the skills; start with `linkedin-safety-limits` or `linkedin-outreach-copy` offline, or load `crispy-linkedin` to connect your LinkedIn account. For agents installing from a URL, see [llms-install.md](llms-install.md).
 
 ## Install
 
@@ -39,6 +43,14 @@ gemini extensions install https://github.com/shyftai/crispy-linkedin
 
 Then run `/mcp auth crispy` inside Gemini CLI and sign in to Crispy in your browser.
 
+### Cursor
+
+Open **Settings -> Plugins**, paste `https://github.com/shyftai/crispy-linkedin`, and install. Then sign in to Crispy when prompted to connect MCP.
+
+### Antigravity
+
+Open **Customizations -> Plugins -> Install from URL** and paste `https://github.com/shyftai/crispy-linkedin`.
+
 ### Copilot CLI
 
 ```bash
@@ -46,17 +58,23 @@ copilot plugin marketplace add shyftai/crispy-linkedin
 copilot plugin install crispy-linkedin@crispy-linkedin
 ```
 
-Copilot CLI reads the Claude Code plugin manifest. It installs the 7 skills and the plugin's `.mcp.json` file.
+Copilot CLI reads the Claude Code plugin manifest. It installs all 9 skills and the plugin's `.mcp.json` file.
 
-### Any Agent Skills harness
+### Any Agent Skills harness (skills.sh)
 
-Install the skills only:
+Install all 9 skills (including the 2 free standalone skills):
 
 ```bash
 npx skills add shyftai/crispy-linkedin
 ```
 
-Then follow the `crispy-linkedin` skill. It connects your agent to the Crispy MCP server.
+Or install a single skill with `--skill`, for example:
+
+```bash
+npx skills add shyftai/crispy-linkedin --skill linkedin-outreach-copy
+```
+
+To connect live LinkedIn tools afterwards, follow the `crispy-linkedin` skill.
 
 ### Test a local checkout
 
@@ -106,6 +124,17 @@ How the skills handle writes:
 - Crispy enforces daily limits on your account. You manage them at https://crispy.sh/dashboard/security.
 
 ## Included Skills
+
+### Free, no account needed
+
+These skills work offline in any agent with no Crispy account or MCP connection:
+
+| Skill | Job |
+|---|---|
+| `linkedin-safety-limits` | Plan warm-up schedules, audit daily/weekly LinkedIn volume caps, and prevent account restrictions |
+| `linkedin-outreach-copy` | Write and critique LinkedIn connection notes, cold DMs, and follow-ups within character limits |
+
+### Connected LinkedIn skills (Crispy MCP)
 
 | Skill | Job |
 |---|---|
